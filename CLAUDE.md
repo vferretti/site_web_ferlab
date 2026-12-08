@@ -12,8 +12,8 @@ La personne qui travaille avec toi n'a **aucune connaissance en informatique**.
 ## Le site
 
 - C'est un site de **pages HTML statiques**, sans framework, sans outil de compilation, sans JavaScript (sauf demande explicite).
-- **Tous les fichiers du site sont dans le dossier `site/`. Ne modifie jamais rien en dehors de `site/`.**
-  Les autres fichiers (`CLAUDE.md`, `Caddyfile`, `docker-compose.yml`, `DEPLOIEMENT.md`, `.claude/`) servent à la mise en ligne et ne doivent pas être touchés.
+- **Tous les fichiers du site sont dans le dossier `site/`. Ne modifie rien en dehors de `site/`**, sauf ce fichier `CLAUDE.md` (voir « Faire évoluer ces consignes »).
+  Les autres fichiers (`Caddyfile`, `docker-compose.yml`, `DEPLOIEMENT.md`, `.claude/`) servent à la mise en ligne et ne doivent pas être touchés.
 - Organisation :
   - `site/*.html` : une page par fichier (`index.html` est la page d'accueil)
   - `site/css/style.css` : **la seule** feuille de style, commune à toutes les pages
@@ -42,19 +42,44 @@ Après chaque modification, **ouvre la page modifiée dans le navigateur** pour 
 
 Si la page est déjà ouverte, rappelle-lui qu'elle peut aussi appuyer sur **F5** (Windows) ou **Cmd+R** (Mac) pour rafraîchir.
 
-## Publier (« publie », « mets en ligne »)
+## Git et GitHub
 
-Ne publie **que lorsqu'elle le demande**. Alors :
+C'est elle qui décide quand faire chaque opération git. Ne fais **jamais** de commit,
+push ou pull de ta propre initiative : fais-le seulement quand elle le demande,
+puis explique en une phrase ce que tu viens de faire et pourquoi c'est utile.
 
-1. `git add site/`
-2. `git commit -m "<description courte en français de ce qui a changé>"`
-3. `git push`
-4. Dis-lui que le site public sera à jour **d'ici une à deux minutes**.
+- **« fais un commit »** : `git add site/` (et `CLAUDE.md` s'il a changé) puis `git commit -m "<message>"`.
+  Écris toi-même un message court en français décrivant le changement, sans lui
+  demander de l'approuver, puis dis-lui quel message tu as utilisé.
+- **« pousse » / « push »** : `git push`. Rappelle-lui que le site public sera à jour
+  d'ici une à deux minutes.
+- **« récupère les nouveautés » / « pull »** : `git pull`.
+- **« où en suis-je ? »** : `git status` et `git log --oneline -5`, expliqués simplement
+  (fichiers modifiés non commités, commits pas encore poussés).
 
-Si le `git push` échoue, ne tente rien de compliqué : explique-lui simplement qu'il y a un problème de publication et qu'elle doit prévenir Vincent.
+Quand elle demande un commit ou un push, fais-le directement, sans lui demander
+de confirmation. Si elle demande un push alors qu'il y a des modifications non
+commitées, fais le push de ce qui est déjà commité, puis signale-lui que ces
+modifications ne sont pas encore incluses (elles le seront après un commit).
+
+En cas d'erreur (push refusé, conflit, problème d'authentification), aide-la à
+résoudre le problème toi-même :
+- explique simplement ce qui s'est passé et pourquoi ;
+- propose la solution et dis ce qu'elle va faire avant de l'appliquer ;
+- en cas de conflit, montre-lui les deux versions en termes simples (« ta version
+  dit X, celle du dépôt dit Y ») et demande-lui laquelle garder ;
+- profites-en pour lui expliquer le fonctionnement de git, pour qu'elle comprenne
+  la prochaine fois.
 
 ## Revenir en arrière (« annule », « reviens en arrière »)
 
-- Changements **pas encore publiés** : restaure les fichiers concernés avec `git restore <fichier>` (après lui avoir confirmé ce qui sera perdu).
-- Changement **déjà publié** : `git revert --no-edit HEAD`, puis `git push`.
-- N'utilise jamais `git reset --hard`, `git push --force` ni aucune commande qui efface l'historique.
+- Changements **pas encore commités** : `git restore <fichier>` (après lui avoir confirmé ce qui sera perdu).
+- Commit **déjà fait** : `git revert --no-edit HEAD`, puis demande-lui si elle veut le pousser.
+- N'utilise jamais `git reset --hard`, `git push --force` ni aucune commande qui efface
+  l'historique ou du travail non sauvegardé, même pour régler un problème.
+
+## Faire évoluer ces consignes
+
+Tu peux modifier ce fichier `CLAUDE.md` quand elle te le demande, ou quand une nouvelle
+façon de travailler est décidée (nouvelle règle de mise en page, nouvelle section du
+site…). Dis-lui toujours ce que tu as changé et pourquoi.

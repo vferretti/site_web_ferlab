@@ -9,21 +9,23 @@
       "Bash(git add site/:*)",
       "Bash(git commit:*)",
       "Bash(git push)",
+      "Bash(git pull)",
       "Bash(git restore:*)",
       "Bash(git revert --no-edit HEAD)",
       "Bash(open site/:*)",
       "Bash(start site\\:*)",
-      "Bash(xdg-open site/:*)"
+      "Bash(xdg-open site/:*)",
+      "WebFetch(domain:ferlab.bio)",
+      "Bash(git add CLAUDE.md)",
+      "Edit(CLAUDE.md)"
     ],
     "deny": [
-      "Edit(CLAUDE.md)",
-      "Edit(Caddyfile)",
-      "Edit(docker-compose.yml)",
-      "Edit(deploy/**)",
-      "Edit(.claude/**)",
-      "Bash(git push --force:*)",
-      "Bash(git push -f:*)",
-      "Bash(git reset --hard:*)"
+        "Edit(Caddyfile)",
+        "Edit(docker-compose.yml)",
+        "Edit(.claude/**)",
+        "Bash(git push --force:*)",
+        "Bash(git push -f:*)",
+        "Bash(git reset --hard:*)"
     ]
   }
 }
