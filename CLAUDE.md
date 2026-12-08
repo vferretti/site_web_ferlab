@@ -13,7 +13,7 @@ La personne qui travaille avec toi n'a **aucune connaissance en informatique**.
 
 - C'est un site de **pages HTML statiques**, sans framework, sans outil de compilation, sans JavaScript (sauf demande explicite).
 - **Tous les fichiers du site sont dans le dossier `site/`. Ne modifie jamais rien en dehors de `site/`.**
-  Les autres fichiers (`CLAUDE.md`, `Caddyfile`, `docker-compose.yml`, `deploy/`, `.claude/`) servent à la mise en ligne et ne doivent pas être touchés.
+  Les autres fichiers (`CLAUDE.md`, `Caddyfile`, `docker-compose.yml`, `DEPLOIEMENT.md`, `.claude/`) servent à la mise en ligne et ne doivent pas être touchés.
 - Organisation :
   - `site/*.html` : une page par fichier (`index.html` est la page d'accueil)
   - `site/css/style.css` : **la seule** feuille de style, commune à toutes les pages
