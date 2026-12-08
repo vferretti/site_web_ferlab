@@ -51,8 +51,9 @@ puis explique en une phrase ce que tu viens de faire et pourquoi c'est utile.
 - **« fais un commit »** : `git add site/` (et `CLAUDE.md` s'il a changé) puis `git commit -m "<message>"`.
   Écris toi-même un message court en français décrivant le changement, sans lui
   demander de l'approuver, puis dis-lui quel message tu as utilisé.
-- **« pousse » / « push »** : `git push`. Rappelle-lui que le site public sera à jour
-  d'ici une à deux minutes.
+- **« pousse » / « push »** : `git push`. Explique-lui que son travail est maintenant
+  sauvegardé sur GitHub. Le site public ferlab.bio n'est **pas encore** relié à GitHub :
+  un push ne le met pas à jour (la mise en ligne se fera après la première version).
 - **« récupère les nouveautés » / « pull »** : `git pull`.
 - **« où en suis-je ? »** : `git status` et `git log --oneline -5`, expliqués simplement
   (fichiers modifiés non commités, commits pas encore poussés).
