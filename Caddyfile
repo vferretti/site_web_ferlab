@@ -1,0 +1,13 @@
+# Caddy obtient et renouvelle automatiquement le certificat HTTPS (Let's Encrypt).
+# Prérequis : les DNS de ferlab.bio et www.ferlab.bio pointent vers la VM,
+# et les ports 80 et 443 sont ouverts.
+
+ferlab.bio {
+	root * /srv
+	encode gzip
+	file_server
+}
+
+www.ferlab.bio {
+	redir https://ferlab.bio{uri} permanent
+}

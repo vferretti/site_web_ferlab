@@ -1,0 +1,18 @@
+services:
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      # Le dossier site/ est servi tel quel : un `git pull` suffit à mettre le site à jour.
+      - ./site:/srv:ro
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data      # certificats HTTPS
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

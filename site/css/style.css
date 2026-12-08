@@ -1,0 +1,97 @@
+/* Feuille de style commune à toutes les pages du site Ferlab */
+
+:root {
+  --couleur-principale: #1f4e79;
+  --couleur-accent: #2e86c1;
+  --couleur-texte: #222;
+  --couleur-fond: #ffffff;
+  --couleur-fond-doux: #f4f7fa;
+  --largeur-max: 1000px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--couleur-texte);
+  background: var(--couleur-fond);
+}
+
+.conteneur {
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* En-tête et menu */
+header {
+  background: var(--couleur-principale);
+  color: white;
+}
+header .conteneur {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.logo {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+}
+nav a:hover,
+nav a.actif {
+  text-decoration: underline;
+}
+
+/* Contenu */
+main {
+  padding: 2rem 0 3rem;
+}
+h1, h2, h3 { color: var(--couleur-principale); line-height: 1.25; }
+a { color: var(--couleur-accent); }
+img { max-width: 100%; height: auto; }
+
+.bandeau {
+  background: var(--couleur-fond-doux);
+  padding: 2rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.25rem;
+}
+.carte {
+  border: 1px solid #dde3ea;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+.carte h3 { margin-top: 0; }
+
+/* Pied de page */
+footer {
+  background: var(--couleur-fond-doux);
+  font-size: 0.9rem;
+  padding: 1.5rem 0;
+  text-align: center;
+}
